@@ -12,3 +12,5 @@ No firmware, electrical schematic, validated assembly guide, binary or release i
 
 - Add original conceptual diagrams and text alternatives for controller architecture, actuator comparison and gaming/desktop cases.
 - Establish low-vision accessibility and optional local desktop notification mode as project goals; document privacy, accessible controls, testing and independent desktop research track. No new functionality is implemented.
+
+- Record the founder's adoption of the SkwirlSense Community and Commercial License v1.0; preserve its exact wording in Markdown, clarify source-available status, and align contribution and commercial licensing references. Previously distributed MIT materials retain their original rights.

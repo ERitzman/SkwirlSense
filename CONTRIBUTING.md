@@ -1,12 +1,12 @@
 # Contributing to SkwirlSense
 
-Welcome! This early-stage MIT project welcomes developers, hardware engineers, testers, writers, accessibility-minded contributors and curious players.
+Welcome! This early-stage source-available project welcomes developers, hardware engineers, testers, writers, accessibility-minded contributors and curious players.
 
 1. Read the [README](README.md), [roadmap](ROADMAP.md) and [safety gates](docs/HARDWARE.md).
 2. Search existing issues, then open an issue describing scope, rationale and proposed validation. Coordinate significant architecture changes before implementation.
 3. Fork the repository and create a small topic branch from main.
 4. Make a focused change. Include documentation, tests or a clear reason a test could not be run. Label hypotheses and unverified results explicitly.
-5. Retain upstream attribution, license notices and version pins; do not include unauthorized proprietary material. By submitting, you agree your project-owned contribution can be licensed under the repository's MIT license.
+5. Retain upstream attribution, license notices and version pins; do not include unauthorized proprietary material. Read the [Community and Commercial License](LICENSE.md). Contributions must be lawfully licensable under the applicable project terms. Contributors retain ownership of their own contributions unless expressly agreed otherwise. Any additional rights needed for commercial sublicensing must be expressly agreed in writing before accepting the relevant contribution; submission alone does not assign ownership or grant broader commercial rights. See [licensing guide](LICENSING.md).
 6. Open a pull request with linked issue, scope, evidence, unresolved risks, and reproduction steps. Expect review before merging.
 
 ## Development rules

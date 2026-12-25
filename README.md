@@ -2,7 +2,7 @@
 
 **Game-aware tactile feedback for gaming mice and other PC peripherals.**
 
-SkwirlSense is an open-source research and engineering project to add game-driven vibration to an otherwise conventional gaming mouse, without replacing its original sensor, buttons, wireless system or proprietary firmware.
+SkwirlSense is a source-available research and engineering project to add game-driven vibration to an otherwise conventional gaming mouse, without replacing its original sensor, buttons, wireless system or proprietary firmware.
 
 **Status: design / pre-prototype — December 2026.** No working hardware, firmware release, verified wiring diagram, or game compatibility certification exists yet. Please do not treat this repository as a ready-to-install modification.
 
@@ -120,6 +120,7 @@ For a pull request, clone your own fork, branch from main, and follow [CONTRIBUT
 | [tools/](tools/README.md) | Future host-side diagnostics |
 | [integrations/](integrations/README.md) | Future optional game integrations |
 | [Contributing](CONTRIBUTING.md) | Fork, branch, issue and PR process |
+| [Licensing guide](LICENSING.md) | Community use, commercial licensing and previous versions |
 | [Security](SECURITY.md) | Safety and security reporting |
 | [Changelog](CHANGELOG.md) | Project history |
 
@@ -131,4 +132,4 @@ Future research may cover additional mice, wired peripherals, palm rests, mouse 
 
 ## License
 
-[MIT](LICENSE) for project-owned materials. Third-party dependencies and trademarks retain their own terms. Hardware experiments are at your own risk; this repository is not a certified electrical design or safety approval.
+[SkwirlSense Community and Commercial License v1.0](LICENSE.md) applies to covered project-owned materials offered under these terms. Permitted personal, accessibility and noncommercial community use is free with the required attribution; commercial use of covered materials requires separate written licensing. See the [licensing guide](LICENSING.md). Prior MIT-licensed material retains its existing permissions. Third-party dependencies and trademarks retain their own terms. Hardware experiments are at your own risk; this repository is not a certified electrical design or safety approval.

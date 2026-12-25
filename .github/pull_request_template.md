@@ -11,3 +11,5 @@
 - [ ] New dependencies and licenses disclosed; upstream attribution retained
 
 ## Remaining risks / decisions / follow-up
+
+- [ ] I have read the current [project license](https://github.com/ERitzman/SkwirlSense/blob/main/LICENSE.md); I have the rights to submit this contribution and have identified any separate licensing requirements. Commercial sublicensing rights, if needed, must be agreed separately in writing.
