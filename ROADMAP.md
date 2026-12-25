@@ -29,3 +29,18 @@ P006–P008 must not authorize opening or modifying a live battery-powered devic
 - **WP-08**: Design optional integration interface and alert collision handling.
 
 Claim work by opening or commenting on an issue to reduce duplicate efforts. No deadlines or release dates are promised. Prioritize P001–P003 before committing to an internal build.
+
+## Parallel research track: desktop and accessibility
+
+| Work | Evidence |
+|---|---|
+| D001: Local desktop test event | Device selected, cue emitted with no game running, stop tested |
+| D002: Companion interface and rules | Explicit opt-in, no content storage, profiles, priority, mute and quiet hours |
+| D003: Accessible interaction | Keyboard-only, screen-reader and scalable/high-contrast interface checks |
+| D004: Voluntary user evaluation | Low-vision and other users; comfort, distinguishability, qualitative feedback and limits |
+| D005: Desktop/game coexistence | No conflicting output, accidental device selection or gameplay interference |
+
+This track does not delay or override P001–P005 hardware safety gates. D001 may use a real controller for early host-side work. See [desktop design](docs/DESKTOP_ACCESSIBILITY.md).
+
+- **WP-09**: Propose a local-only desktop event adapter with explicit source permission and device selection.
+- **WP-10**: Review accessible controls and tactile vocabulary; recruit voluntary testers without collecting unnecessary personal information.

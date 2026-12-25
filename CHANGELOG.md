@@ -9,3 +9,6 @@
 - Add roadmap, compatibility register, test plan, contribution and security guidance, scaffold directories and issue/PR templates.
 
 No firmware, electrical schematic, validated assembly guide, binary or release is included.
+
+- Add original conceptual diagrams and text alternatives for controller architecture, actuator comparison and gaming/desktop cases.
+- Establish low-vision accessibility and optional local desktop notification mode as project goals; document privacy, accessible controls, testing and independent desktop research track. No new functionality is implemented.

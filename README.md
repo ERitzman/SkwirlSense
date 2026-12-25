@@ -31,6 +31,8 @@ The ESP32-C3 is an independent Bluetooth Low Energy device. The initial receiver
 
 Native rumble is the preferred integration: a game sends commands through its usual controller interface, without an always-running project-specific companion. Supported game addons or documented telemetry can provide richer cues. An optional audio-based or telemetry companion is future research, not a requirement for native operation.
 
+![Conceptual diagram: a game or addon sends vibration through the host gamepad interface to PlayStation, Xbox or the SkwirlSense mouse.](docs/images/controller-architecture.svg)
+
 ## Controller and game compatibility targets
 
 | Device | Intended support | Status |
@@ -43,6 +45,8 @@ Native rumble is the preferred integration: a game sends commands through its us
 
 The addon layer should use the game's native API, not hard-code a controller brand. The mouse does not need to impersonate both Sony and Xbox devices. Initial Windows BLE/XInput-compatible mode is a candidate, not a guarantee of compatibility. A single fixed-resonance LRA cannot exactly reproduce two independent rumble motors or DualSense adaptive triggers.
 
+![Comparison of two independent controller rumble motors with a single proposed mouse LRA.](docs/images/haptic-comparison.svg)
+
 | Potential application | Examples of cues | Status |
 |---|---|---|
 | WoW Forever / Retail | Buff warnings, damage, mechanics, heartbeat | First test target; not tested |
@@ -52,6 +56,18 @@ The addon layer should use the game's native API, not hard-code a controller bra
 | Other games (e.g. Cyberpunk 2077) | Combat, driving, interactions | Candidate only |
 
 A paired controller alone does not prove that a game will send rumble while keyboard/mouse is active. Controller selection, USB versus Bluetooth, physical controllers connected alongside the mouse, platform differences, and game policies must be tested individually. No affiliation with any named vendor or game is implied.
+
+![Proposed use cases for gaming and everyday desktop notifications, including accessibility.](docs/images/use-cases.svg)
+
+## Beyond gaming: desktop notifications and accessibility
+
+SkwirlSense should be useful even when no game is running. An optional, local desktop companion could convert supported application and operating-system events into user-defined tactile cues: incoming messages or calls, calendar reminders, timers, task completion, device connectivity and selected system alerts. Native controller rumble remains independent of this companion. Desktop notifications do not automatically generate controller rumble; the desktop integration must explicitly route supported events to the selected device.
+
+A core accessibility goal is to give people with low vision or moderate visual impairment an additional way to perceive information without needing to look at a screen continuously. Tactile cues may also help users who are deaf or hard of hearing, or anyone who prefers a quieter workspace. Haptics supplement—not replace—screen readers, magnification, audio or visual alerts. This is not an assistive-device certification, medical claim, or sole channel for safety-critical information.
+
+Proposed controls include per-event enable/disable, distinct learnable patterns, adjustable intensity and duration, test/preview, quiet hours, a global stop/mute, and separate Gaming, Desktop, Accessibility and Silent profiles. The companion interface should be keyboard operable, screen-reader friendly, high contrast, scalable and not rely on color or vibration alone. Participation by people with lived experience is welcome; effectiveness and comfort must be tested voluntarily.
+
+See [Desktop and accessibility design](docs/DESKTOP_ACCESSIBILITY.md) for scope, examples, privacy and design requirements.
 
 ## First prototype
 
@@ -75,7 +91,8 @@ There is not yet a binary to install, but there is plenty to contribute:
 - Develop a passive receiver that logs output reports without generating game inputs.
 - Review LRA driving, power budget, mechanical coupling and antenna placement.
 - Document device/game compatibility with reproducible evidence.
-- Design safe, optional cue and intensity controls for game integrations.
+- Design safe, optional cue and intensity controls for game and desktop integrations.
+- Contribute accessibility feedback, keyboard/screen-reader testing and tactile cue design, including negative results.
 
 [Open an issue](https://github.com/ERitzman/SkwirlSense/issues/new/choose) to propose work or report results; [fork the repository](https://github.com/ERitzman/SkwirlSense/fork) to contribute changes. Small, independently reviewable pull requests are welcome. Documentation, hardware review and test evidence are as valuable as code.
 
@@ -96,6 +113,7 @@ For a pull request, clone your own fork, branch from main, and follow [CONTRIBUT
 | [Compatibility](docs/COMPATIBILITY.md) | Controller, OS and game coverage matrix |
 | [Testing](docs/TESTING.md) | Bench and in-game test plans |
 | [Game integration](docs/GAME_INTEGRATION.md) | WoW, Skwirlert, PulseHaptics and other games |
+| [Desktop and accessibility](docs/DESKTOP_ACCESSIBILITY.md) | Non-game notifications, accessible control and privacy |
 | [References](docs/REFERENCES.md) | Upstream documentation and licenses |
 | [hardware/](hardware/BOM.md) | Candidate bill of materials |
 | [firmware/](firmware/README.md) | Future receiver and motor-controller code |
@@ -109,7 +127,7 @@ For a pull request, clone your own fork, branch from main, and follow [CONTRIBUT
 
 Read-only event observation via supported interfaces; no input automation, simulated game actions, memory reading, DLL injection, proprietary mouse firmware modification, anti-cheat evasion, or unsupported integrations. No host utility, external dependency, or new hardware purchase is assumed approved. Respect game rules, upstream licenses and privacy. Stop vibration on disconnect, timeout, fault, reboot or explicit stop.
 
-Future research may cover additional mice, wired peripherals, palm rests, mouse pads and accessibility notifications. These are ideas, not committed features.
+Future research may cover additional mice, wired peripherals, palm rests, mouse pads and desktop/accessibility integrations. These are ideas, not committed features.
 
 ## License
 

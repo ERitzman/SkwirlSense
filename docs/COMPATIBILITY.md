@@ -22,3 +22,15 @@ All physical-device and game entries begin **NOT TESTED**. Documentation of an u
 Keep individual game/version records rather than treating the grouped candidates as a single test. Mark a result PASS, PARTIAL, FAIL, BLOCKED or NOT TESTED, with device model, board/firmware version or commit, OS build, transport, game version, test steps and actual observations. Record active controller selection, whether mouse input changes prompts or suppresses rumble, pairing/reconnect, and whether more than one controller is active. Do not simulate activity to evade device selection.
 
 A game that only vibrates while a real controller is active may be unsupported in native mouse usage. Do not suggest anti-cheat bypasses or unsupported hooks. DualSense adaptive triggers, HD rumble and steering force feedback are outside initial scope.
+
+## Desktop and accessibility target register
+
+| Target | Result |
+|---|---|
+| Windows desktop cue with no game running | NOT TESTED |
+| Supported notification, calendar, timer and selected app events | NOT TESTED |
+| Keyboard-only and screen-reader companion controls | NOT IMPLEMENTED / NOT TESTED |
+| User-defined profiles, quiet hours, mute and game/desktop arbitration | NOT IMPLEMENTED / NOT TESTED |
+| Low-vision user evaluation (voluntary) | NOT TESTED |
+
+See [desktop scope](DESKTOP_ACCESSIBILITY.md). Do not treat a supported gamepad as proof of desktop notification or accessibility support.

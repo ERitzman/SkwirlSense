@@ -40,3 +40,16 @@ Known limits / follow-up:
 ```
 
 For hardware tests also record instrument setup, rated limits, peak/idle current, temperature and stop behavior. Do not post device serial numbers, Bluetooth addresses, account identifiers, real names of other players or unredacted logs. Report failures even if they are intermittent.
+
+## Desktop/accessibility verification (planned)
+
+| ID | Test | Expected evidence |
+|---|---|---|
+| T014 | Selected local test event, no game running | Correct receiver and bounded cue, clean stop |
+| T015 | Disabled source, quiet hours, mute, duplicate events | No unwanted cue; no stale replay |
+| T016 | Game/desktop simultaneous requests | Defined arbitration; native game operation unaffected |
+| T017 | Keyboard and screen reader navigation | All controls usable, labels and status intelligible |
+| T018 | Voluntary accessibility usability session | Distinguishability, comfort, preferences, missed/false cues; no clinical claims |
+| T019 | Privacy and permissions | Opt-in source, minimal event metadata, local-only output, no secrets/content logs |
+
+See [desktop acceptance requirements](DESKTOP_ACCESSIBILITY.md).

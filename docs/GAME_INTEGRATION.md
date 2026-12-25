@@ -31,3 +31,7 @@ These are conceptual patterns, not validated timing/drive settings. Host rumble 
 ## Other games
 
 Native rumble is the broadest potential path. Optional integrations should use documented addon/mod/telemetry APIs where permitted, or an opt-in audio-envelope experiment outside the game process. No memory scanning, input simulation, hooks/injection or bypassing game restrictions. User-visible game and controller support is granted only upon a recorded compatibility test; consult each game's terms and rules before use.
+
+## Desktop mode
+
+Native game rumble remains independent of the optional desktop companion. Non-game cues, accessibility settings and arbitration are described in [Desktop and accessibility](DESKTOP_ACCESSIBILITY.md). Do not allow unsolicited desktop cues to override game output without a user-selected policy.
