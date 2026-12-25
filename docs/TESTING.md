@@ -1,0 +1,42 @@
+# Test strategy and evidence
+
+Perform tests in phase order per [roadmap](../ROADMAP.md). No live battery work or internal mouse wiring until hardware review gates pass.
+
+| ID | Test | Expected evidence |
+|---|---|---|
+| T001 | Real controller on host and game | Low/high/stop functionality and model/transport recorded |
+| T002 | BLE receiver without actuator | Enumerates, pairs and reconnects with only neutral controls |
+| T003 | Host sends low/high/zero | Raw report and interpreted normalized values match documented protocol |
+| T004 | Idle, disconnect, timeout, malformed reports | Motor request stays/returns zero; no stale restart |
+| T005 | Reconnect, reboot, reset | Starts idle, requires fresh valid command |
+| T006 | Multiple gamepads + ordinary mouse/keyboard usage | Report routing explicitly recorded; no synthetic input |
+| T007 | Isolated driver bench | Rated/clamp voltage reviewed, output/current/temperature measured; fail-off verified |
+| T008 | Short/long and overlapping alert effects | Bounded intensity/duration, stop takes precedence |
+| T009 | WoW manual native pulse | Receive/stop records on specific game build |
+| T010 | Skwirlert/PulseHaptics trial | User-selected cue, successful stop, no conflicting timers or repeated uncontrolled output |
+| T011 | Post-review mechanical test | No sensor drift, missed clicks, wheel obstruction, rattling or RF dropouts |
+| T012 | Post-review integrated power | Charging, idle draw, runtime, shutdown, protection and thermal behavior |
+| T013 | Other game / controller test | Result recorded in compatibility register with exact configuration |
+
+For host tests, start with the actuator disconnected and log commands. A future pygame test utility must enumerate/select the intended device, use Joystick.rumble(low, high, duration_ms) with amplitudes 0..1, check the boolean result and call stop_rumble() in cleanup. Not every SDL device exposes rumble. Do not default to the first connected controller or leave an indefinite effect active. No Python package is required just to contribute documentation.
+
+## Record template
+
+```text
+Test ID:
+Date / timezone:
+Tester (optional pseudonym):
+Game / exact build:
+OS build:
+Controller, board revision, mouse revision:
+Transport and active devices:
+Firmware commit + exact dependency versions:
+Preconditions:
+Steps / expected:
+Actual:
+Result: PASS / PARTIAL / FAIL / BLOCKED / NOT TESTED
+Evidence (redacted logs or measurements):
+Known limits / follow-up:
+```
+
+For hardware tests also record instrument setup, rated limits, peak/idle current, temperature and stop behavior. Do not post device serial numbers, Bluetooth addresses, account identifiers, real names of other players or unredacted logs. Report failures even if they are intermittent.

@@ -1,0 +1,16 @@
+# Local IDE and build output
+.vscode/
+.idea/
+.pio/
+build/
+*.elf
+*.bin
+*.hex
+__pycache__/
+.venv/
+.env
+# Local logs and credentials
+local-logs/
+*.log
+*.pem
+*.key

@@ -1,2 +1,116 @@
 # SkwirlSense
-Game-aware tactile feedback for Gaming Mouse
+
+**Game-aware tactile feedback for gaming mice and other PC peripherals.**
+
+SkwirlSense is an open-source research and engineering project to add game-driven vibration to an otherwise conventional gaming mouse, without replacing its original sensor, buttons, wireless system or proprietary firmware.
+
+**Status: design / pre-prototype — December 2026.** No working hardware, firmware release, verified wiring diagram, or game compatibility certification exists yet. Please do not treat this repository as a ready-to-install modification.
+
+## The vision
+
+Imagine feeling a spell warning, low-health heartbeat, collision, weapon recoil or environmental effect through the mouse you already use. Our first target is the Redragon M991-RGB wireless mouse and World of Warcraft Forever 1.60.1, but **neither is a permanent limitation**. The goal is a game-independent, vendor-independent haptic platform.
+
+The intended final installation is internal, wireless, and externally unobtrusive, with no additional dongle on a Bluetooth-capable PC. An isolated bench prototype comes first. Retaining normal mouse operation, safe charging, usable battery life and accurate optical tracking takes precedence over miniaturization.
+
+## How it could work
+
+```mermaid
+flowchart TD
+    A[Game native rumble] --> D[Host gamepad interface]
+    B[Game addon or documented API] --> D
+    C[Optional companion integration] --> D
+    D --> E[Real Xbox or PlayStation controller]
+    D --> F[SkwirlSense BLE receiver]
+    F --> G[Normalize and limit rumble commands]
+    G --> H[Dedicated haptic driver]
+    H --> I[LRA in mouse]
+    J[Original mouse sensor and buttons] --> K[Original mouse wireless or USB link]
+```
+
+The ESP32-C3 is an independent Bluetooth Low Energy device. The initial receiver candidate is Xbox Series X-compatible BLE, using an upstream gamepad library; the existing mouse link is unchanged. A dedicated DRV2605L haptic driver controls a miniature linear resonant actuator (LRA). All device recognition, power and routing assumptions remain subject to measurement.
+
+Native rumble is the preferred integration: a game sends commands through its usual controller interface, without an always-running project-specific companion. Supported game addons or documented telemetry can provide richer cues. An optional audio-based or telemetry companion is future research, not a requirement for native operation.
+
+## Controller and game compatibility targets
+
+| Device | Intended support | Status |
+|---|---|---|
+| Xbox One / Series X/S | Standard low/high rumble | Not tested |
+| PlayStation DualShock 4 | Standard rumble on a real controller | Not tested |
+| PlayStation DualSense (PS5) | Standard rumble; advanced haptics separate research | Not tested |
+| SkwirlSense mouse | Map host low/high rumble to one LRA | Not tested |
+| Other compatible gamepads | Where host and game support rumble | Not tested |
+
+The addon layer should use the game's native API, not hard-code a controller brand. The mouse does not need to impersonate both Sony and Xbox devices. Initial Windows BLE/XInput-compatible mode is a candidate, not a guarantee of compatibility. A single fixed-resonance LRA cannot exactly reproduce two independent rumble motors or DualSense adaptive triggers.
+
+| Potential application | Examples of cues | Status |
+|---|---|---|
+| WoW Forever / Retail | Buff warnings, damage, mechanics, heartbeat | First test target; not tested |
+| Action RPGs (e.g. Diablo IV) | Combat, impacts, spells | Candidate only |
+| Racing games (e.g. Forza) | Road texture, collision, traction | Candidate only |
+| Shooters (e.g. Battlefield / Call of Duty) | Recoil, damage, explosions | Candidate only |
+| Other games (e.g. Cyberpunk 2077) | Combat, driving, interactions | Candidate only |
+
+A paired controller alone does not prove that a game will send rumble while keyboard/mouse is active. Controller selection, USB versus Bluetooth, physical controllers connected alongside the mouse, platform differences, and game policies must be tested individually. No affiliation with any named vendor or game is implied.
+
+## First prototype
+
+| Component | Candidate |
+|---|---|
+| Host | Windows 10/11 with Bluetooth LE |
+| Mouse | Redragon M991-RGB (exact internal revision TBD) |
+| MCU | ESP32-C3 SuperMini |
+| Driver | DRV2605L assembled breakout |
+| Actuator | NFP-ELV080935 (8 × 9 × 3.5 mm, 170 ± 10 Hz, 0.9 Vrms AC nominal) |
+| Bench power | Independent regulated, current-limited supply |
+| Final power | Unresolved; no battery tap or wiring approved |
+
+See [hardware plan and safety](docs/HARDWARE.md) and [candidate BOM](hardware/BOM.md). The earlier single-transistor 170 Hz PWM proposal is superseded: a unipolar switch is not a suitable controlled AC drive for this LRA. Do not use it as a construction guide.
+
+## Getting involved
+
+There is not yet a binary to install, but there is plenty to contribute:
+- Review BLE rumble routing and exact upstream interfaces.
+- Test a real Xbox or PlayStation controller with native game vibration.
+- Develop a passive receiver that logs output reports without generating game inputs.
+- Review LRA driving, power budget, mechanical coupling and antenna placement.
+- Document device/game compatibility with reproducible evidence.
+- Design safe, optional cue and intensity controls for game integrations.
+
+[Open an issue](https://github.com/ERitzman/SkwirlSense/issues/new/choose) to propose work or report results; [fork the repository](https://github.com/ERitzman/SkwirlSense/fork) to contribute changes. Small, independently reviewable pull requests are welcome. Documentation, hardware review and test evidence are as valuable as code.
+
+```sh
+git clone https://github.com/ERitzman/SkwirlSense.git
+cd SkwirlSense
+```
+
+For a pull request, clone your own fork, branch from main, and follow [CONTRIBUTING.md](CONTRIBUTING.md). No toolchain installation is needed to review the current documentation.
+
+## Documentation / repository map
+
+| File or directory | Purpose |
+|---|---|
+| [Roadmap](ROADMAP.md) | Phases, acceptance gates and contributor work |
+| [Architecture](docs/ARCHITECTURE.md) | Protocol and firmware boundaries |
+| [Hardware](docs/HARDWARE.md) | Electrical and mechanical safety gates |
+| [Compatibility](docs/COMPATIBILITY.md) | Controller, OS and game coverage matrix |
+| [Testing](docs/TESTING.md) | Bench and in-game test plans |
+| [Game integration](docs/GAME_INTEGRATION.md) | WoW, Skwirlert, PulseHaptics and other games |
+| [References](docs/REFERENCES.md) | Upstream documentation and licenses |
+| [hardware/](hardware/BOM.md) | Candidate bill of materials |
+| [firmware/](firmware/README.md) | Future receiver and motor-controller code |
+| [tools/](tools/README.md) | Future host-side diagnostics |
+| [integrations/](integrations/README.md) | Future optional game integrations |
+| [Contributing](CONTRIBUTING.md) | Fork, branch, issue and PR process |
+| [Security](SECURITY.md) | Safety and security reporting |
+| [Changelog](CHANGELOG.md) | Project history |
+
+## Principles
+
+Read-only event observation via supported interfaces; no input automation, simulated game actions, memory reading, DLL injection, proprietary mouse firmware modification, anti-cheat evasion, or unsupported integrations. No host utility, external dependency, or new hardware purchase is assumed approved. Respect game rules, upstream licenses and privacy. Stop vibration on disconnect, timeout, fault, reboot or explicit stop.
+
+Future research may cover additional mice, wired peripherals, palm rests, mouse pads and accessibility notifications. These are ideas, not committed features.
+
+## License
+
+[MIT](LICENSE) for project-owned materials. Third-party dependencies and trademarks retain their own terms. Hardware experiments are at your own risk; this repository is not a certified electrical design or safety approval.
