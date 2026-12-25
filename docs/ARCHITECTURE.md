@@ -36,8 +36,12 @@ Always clear pending commands on disconnect and reconnect. Unknown, malformed or
 
 ## Expansion
 
-The transport should be replaceable without changing game logic or actuator safety. An optional companion could receive supported game telemetry or extract audio envelopes; it is separate from the baseline, opt-in, and must not read game memory, inject into processes, simulate input or bypass restrictions. No assumption of support for force-feedback steering wheels, adaptive triggers, arbitrary haptic waveform playback or other platforms.
+The transport should be replaceable without changing game logic or actuator safety. An optional companion could receive supported game telemetry; it is separate from the baseline, opt-in, and must not read game memory, inject into processes, simulate input or bypass restrictions. No assumption of support for force-feedback steering wheels, adaptive triggers, arbitrary haptic waveform playback or other platforms.
 
 ## Non-game event path
 
 A separate optional local desktop companion can normalize explicitly permitted app/system events, apply user-configured cue mappings and rate limits, then route to the selected receiver via a reviewed host rumble API or paired/authenticated control transport. This is distinct from native game output; hardware safety limits, no synthetic inputs, disconnect/timeout and explicit stop still apply. Game/desktop arbitration, privacy, receiver identity and access control require testing. See [desktop and accessibility](DESKTOP_ACCESSIBILITY.md).
+
+## Optional audible output
+
+A separate local tone renderer can consume the same bounded cue envelope as the vibration mixer, with independent gain and mute. Native rumble lacks event identity, so the receiver may mirror intensity/timing with a generic sound, not infer the game event. A supported explicit companion cue can select a distinct local sound, including sound-only mode where chosen. No microphone, audio capture, recognition or streaming is needed or in scope. Audio must share stop, timeout, disconnect, quiet-hours and fault behavior without weakening actuator safety. See [audio output](AUDIO_OUTPUT.md).

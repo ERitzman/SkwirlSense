@@ -53,3 +53,15 @@ For hardware tests also record instrument setup, rated limits, peak/idle current
 | T019 | Privacy and permissions | Opt-in source, minimal event metadata, local-only output, no secrets/content logs |
 
 See [desktop acceptance requirements](DESKTOP_ACCESSIBILITY.md).
+
+## Future sound-output validation
+
+| ID | Test | Expected evidence |
+|---|---|---|
+| T020 | Native rumble with optional local tone | Tone timing follows the bounded vibration envelope; no microphone/input capture |
+| T021 | Volume, mute and output profiles | Independent volume; vibration-only, paired and permitted sound-only modes; no unwanted sound on mute |
+| T022 | Explicit named cue where supported | Correct local tone selected, no false identification from raw rumble |
+| T023 | Stop, timeout, disconnect, reset, fault | Sound AND vibration stop; no stale cue |
+| T024 | Isolated speaker/driver evaluation | Qualified review of output level, fit, current, heat, sound quality and RF/tracking interference |
+
+All planned, not implemented or tested. Do not add a speaker to the initial bench haptic prototype before separate review.

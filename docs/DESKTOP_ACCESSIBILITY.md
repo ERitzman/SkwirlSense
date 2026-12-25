@@ -45,3 +45,7 @@ Prefer local operation, least privilege, explicit per-app opt-in, no cloud requi
 5. Test with voluntary users, include people with low vision where possible, document both positive and negative usability evidence. No claims of assistive-device certification or clinical benefit.
 
 See [architecture](ARCHITECTURE.md), [testing](TESTING.md) and [roadmap](../ROADMAP.md).
+
+## Optional onboard audible cues
+
+Where a future hardware variant includes a sounder, offer vibration-only, quiet synchronized hum/tone, sound-only where explicitly selected, and silent modes; user-controlled volume is separate from vibration intensity. This may provide an additional local cue for users who prefer audible feedback or have difficulty perceiving tactile alerts, without relying on a connected headset or speakers. Preserve screen-reader, visual and operating-system feedback unless the user independently chooses otherwise. No microphone or audio monitoring. Quiet hours, global mute, stop and sensory comfort are required. See [audio output](AUDIO_OUTPUT.md).

@@ -29,7 +29,7 @@ flowchart TD
 
 The ESP32-C3 is an independent Bluetooth Low Energy device. The initial receiver candidate is Xbox Series X-compatible BLE, using an upstream gamepad library; the existing mouse link is unchanged. A dedicated DRV2605L haptic driver controls a miniature linear resonant actuator (LRA). All device recognition, power and routing assumptions remain subject to measurement.
 
-Native rumble is the preferred integration: a game sends commands through its usual controller interface, without an always-running project-specific companion. Supported game addons or documented telemetry can provide richer cues. An optional audio-based or telemetry companion is future research, not a requirement for native operation.
+Native rumble is the preferred integration: a game sends commands through its usual controller interface, without an always-running project-specific companion. Supported game addons or documented telemetry can provide richer cues. An optional telemetry companion is future research, not a requirement for native operation. SkwirlSense does not need to listen to room or system audio.
 
 ![Conceptual diagram: a game or addon sends vibration through the host gamepad interface to PlayStation, Xbox or the SkwirlSense mouse.](docs/images/controller-architecture.svg)
 
@@ -68,6 +68,12 @@ A core accessibility goal is to give people with low vision or moderate visual i
 Proposed controls include per-event enable/disable, distinct learnable patterns, adjustable intensity and duration, test/preview, quiet hours, a global stop/mute, and separate Gaming, Desktop, Accessibility and Silent profiles. The companion interface should be keyboard operable, screen-reader friendly, high contrast, scalable and not rely on color or vibration alone. Participation by people with lived experience is welcome; effectiveness and comfort must be tested voluntarily.
 
 See [Desktop and accessibility design](docs/DESKTOP_ACCESSIBILITY.md) for scope, examples, privacy and design requirements.
+
+## Optional onboard audible feedback
+
+A future mouse hardware variant could pair each tactile pulse with a quiet, locally generated hum, beep or chime using a small speaker or suitable sounder. The sound could come only from the mouse, accompany existing game/system alerts, or be disabled. Independent volume, tone, mute and test controls are proposed; native rumble can drive a generic synchronized sound envelope without interpreting the event. Event-specific sounds require an explicit supported cue source. No microphone, room-audio listening, audio capture or host audio streaming is needed for this feature.
+
+The first prototype remains vibration-only. An optional audio module must pass separate power, fitment, noise and safe-output reviews; it is not required for haptics or accessibility. See [onboard audible feedback](docs/AUDIO_OUTPUT.md).
 
 ## First prototype
 
@@ -114,6 +120,7 @@ For a pull request, clone your own fork, branch from main, and follow [CONTRIBUT
 | [Testing](docs/TESTING.md) | Bench and in-game test plans |
 | [Game integration](docs/GAME_INTEGRATION.md) | WoW, Skwirlert, PulseHaptics and other games |
 | [Desktop and accessibility](docs/DESKTOP_ACCESSIBILITY.md) | Non-game notifications, accessible control and privacy |
+| [Onboard audible feedback](docs/AUDIO_OUTPUT.md) | Optional synchronized hum or tone; audio output only |
 | [References](docs/REFERENCES.md) | Upstream documentation and licenses |
 | [hardware/](hardware/BOM.md) | Candidate bill of materials |
 | [firmware/](firmware/README.md) | Future receiver and motor-controller code |

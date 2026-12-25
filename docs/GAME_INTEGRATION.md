@@ -35,3 +35,7 @@ Native rumble is the broadest potential path. Optional integrations should use d
 ## Desktop mode
 
 Native game rumble remains independent of the optional desktop companion. Non-game cues, accessibility settings and arbitration are described in [Desktop and accessibility](DESKTOP_ACCESSIBILITY.md). Do not allow unsolicited desktop cues to override game output without a user-selected policy.
+
+## Optional sound from the mouse
+
+Native rumble may be mirrored by a generic local hum or tone, synchronized with the vibration. Addons that only call the standard vibration API cannot assign event-specific on-mouse sounds; named sound cues would require a supported explicit integration. No room or system audio analysis is required. Optional on-device sound does not replace in-game sound or graphics. See [audio output](AUDIO_OUTPUT.md).

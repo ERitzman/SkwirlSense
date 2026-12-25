@@ -34,3 +34,7 @@ No assumed empty palm cavity, screw count, antenna clearance or optical tracking
 - Explicit approval to proceed with a specific reversible installation.
 
 See [BOM](../hardware/BOM.md), [tests](TESTING.md), and [manufacturer references](REFERENCES.md).
+
+## Optional audio output hardware (future variant)
+
+A miniature sounder/piezo or suitably driven miniature speaker is an unselected candidate, not part of the initial haptic BOM. Do not assume it will fit or connect directly to an MCU pin. Evaluate transducer, appropriate driver, worst-case simultaneous demand, thermal and electrical constraints, sound level, shell acoustics, electromagnetic/RF interaction and tracking interference. No holes or internal installation without the hardware safety gates above. Prototype independently with conservative output and verify shutdown, mute and faults before integrating. No microphone is planned. See [audio output](AUDIO_OUTPUT.md).

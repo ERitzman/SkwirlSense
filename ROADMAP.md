@@ -44,3 +44,12 @@ This track does not delay or override P001–P005 hardware safety gates. D001 ma
 
 - **WP-09**: Propose a local-only desktop event adapter with explicit source permission and device selection.
 - **WP-10**: Review accessible controls and tactile vocabulary; recruit voluntary testers without collecting unnecessary personal information.
+
+## Optional expansion track: onboard audio output
+
+- A001: Define generic synchronized hum/tone, volume/mute and shared stop behavior; no audio capture.
+- A002: Evaluate miniature sounder vs speaker/driver on isolated bench, after haptic baseline; measure combined load and acoustics.
+- A003: Optional explicit event-specific cue selection and user profiles, including sound-only when chosen.
+- A004: Validate comfort, timing, accessibility usability, safe shutdown, fit, battery and tracking/RF coexistence before any internal variant.
+
+This is a separate future feature, not a blocker or dependency for the vibration-only first prototype. See [audio design](docs/AUDIO_OUTPUT.md).

@@ -15,3 +15,7 @@
 The original approximately $16 parts estimate omitted a validated haptic driver, power system, test equipment and shipping. Do not treat that as a budget or use it to order parts. Obtain current prices and qualified power review before purchase.
 
 Vendor information: [NFP actuator](https://nfpmotor.com/8mm-x-9mm-rectangular-linear-resonant-actuator-model-nfp-elv080935-using-for-wearable-device-haptic-feedback), [TI DRV2605L](https://www.ti.com/product/DRV2605L), [Adafruit breakout](https://learn.adafruit.com/adafruit-drv2605-haptic-controller-breakout), [ESP32-C3 SuperMini example board](https://protosupplies.com/product/esp32c3-supermini/). Links are research leads, not endorsements.
+
+### Future optional sound output (excluded from initial BOM)
+
+Candidate miniature sounder/piezo or suitably driven miniature speaker plus appropriate driver; exact components, dimensions, power, acoustic limits and fitment TBD after review. No microphone or audio capture hardware. Do not purchase or wire against this exploratory entry.
